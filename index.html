@@ -28,7 +28,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+  @custom-variant dark (&:where(.dark-theme, .dark-theme *));
+
+  @theme {
+    --font-sans: 'Inter', -apple-system, sans-serif;
+    --font-serif: 'Instrument Serif', serif;
+  }
+
   :root {
     --bg: #f5f4f0;
     --fg: #0a0a0a;
@@ -44,44 +52,26 @@
     --border: #2a2a27;
   }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  @layer base {
+    html {
+      scroll-behavior: smooth;
+    }
 
-  html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      font-weight: 300;
+      font-size: 17px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
 
-  body {
-    background: var(--bg);
-    color: var(--fg);
-    font-family: 'Inter', -apple-system, sans-serif;
-    font-weight: 300;
-    font-size: 17px;
-    line-height: 1.65;
-    padding: 5rem 2rem 3rem;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-
-  *:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 4px;
-  }
-
-  .container {
-    max-width: 720px;
-    margin: 0 auto;
-  }
-
-  header {
-    margin-bottom: 4rem;
-  }
-
-  h1 {
-    font-family: 'Instrument Serif', serif;
-    font-weight: 400;
-    font-size: clamp(3.5rem, 9vw, 6rem);
-    line-height: 0.95;
-    letter-spacing: -0.02em;
-    margin-bottom: 2rem;
-    animation: fadeIn 1s ease-out;
+    *:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
   }
 
   @keyframes fadeIn {
@@ -89,111 +79,31 @@
     to { opacity: 1; transform: translateY(0); }
   }
 
-  .tagline {
-    font-size: 1.125rem;
-    color: var(--muted);
-    max-width: 480px;
-    line-height: 1.6;
-  }
-  .tagline em {
-    font-family: 'Instrument Serif', serif;
-    font-style: italic;
-    color: var(--fg);
+  @keyframes tabFadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
-  .meta {
-    margin-top: 2rem;
-  }
-  .meta-links {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-    flex-wrap: wrap;
-  }
-  .meta-links a {
-    background: transparent;
-    border: 1px solid var(--border);
-    border-radius: 9999px;
-    padding: 0.45rem 0.95rem;
-    color: var(--fg);
-    font-family: 'Inter', -apple-system, sans-serif;
-    font-size: 0.85rem;
-    font-weight: 400;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    line-height: 1;
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    position: relative;
-  }
-  .meta-links a::after {
-    display: none !important;
-  }
-  .meta-links a svg {
-    flex-shrink: 0;
-  }
-  .meta-links a .ext-icon {
-    transition: transform 0.25s ease, opacity 0.25s ease;
-    opacity: 0.6;
-  }
-  .meta-links a:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(184, 74, 46, 0.12);
-  }
-  .meta-links a:hover .ext-icon {
-    transform: translate(2px, -2px);
-    opacity: 1;
-    color: var(--accent);
+  @keyframes cardFadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
-  .floating-actions {
-    position: fixed;
-    top: 1.5rem;
-    right: 1.75rem;
-    z-index: 900;
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-    padding: 0.3rem 0.4rem;
-    background: rgba(245, 244, 240, 0.8);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--border);
-    border-radius: 9999px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  @keyframes skeleton-pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
   }
-  .dark-theme .floating-actions {
-    background: rgba(15, 15, 14, 0.8);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+
+  @keyframes cmdFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
-  .floating-divider {
-    width: 1px;
-    height: 16px;
-    background: var(--border);
+
+  @keyframes cmdSlideDown {
+    from { opacity: 0; transform: translateY(-15px); }
+    to { opacity: 1; transform: translateY(0); }
   }
-  .floating-action-btn {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background: transparent;
-    border: none;
-    color: var(--fg);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    position: relative;
-    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-  }
-  .floating-action-btn:hover {
-    background: var(--border);
-    color: var(--fg);
-    transform: scale(1.08);
-  }
+
   .floating-action-btn[data-tooltip]::before {
     content: attr(data-tooltip);
     position: absolute;
@@ -202,7 +112,7 @@
     transform: translateX(-50%) translateY(4px);
     background: var(--fg);
     color: var(--bg);
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.7rem;
     font-weight: 400;
     padding: 0.2rem 0.5rem;
@@ -218,179 +128,25 @@
     opacity: 1;
     transform: translateX(-50%) translateY(0);
   }
-  @media (max-width: 640px) {
-    .floating-actions {
-      top: 1rem;
-      right: 1rem;
-    }
-  }
 
-  section {
-    margin-bottom: 6rem;
-    padding-top: 0;
-  }
-
-  h2 {
-    font-family: 'Instrument Serif', serif;
-    font-weight: 400;
-    font-size: 2.25rem;
-    margin-bottom: 2.5rem;
-    letter-spacing: -0.01em;
-    display: flex;
-    align-items: baseline;
-    gap: 1rem;
-  }
-  h2 .num {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    color: var(--muted);
-    font-weight: 400;
-  }
-
-  h3 {
-    font-weight: 500;
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
-    color: var(--muted);
-    margin-bottom: 0.75rem;
-    margin-top: 2.5rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid var(--border);
-  }
-  h3:first-of-type { margin-top: 0; }
-
-  ul { list-style: none; }
-
-  .tech {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: 0.4rem 0.5rem;
-    padding-top: 0.5rem;
-  }
-  .tech li {
-    padding: 0.35rem 0;
-    color: var(--fg);
-    font-size: 0.95rem;
-    font-weight: 300;
-    transition: color 0.2s;
-    cursor: default;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  .tech li img.tech-icon {
-    width: 16px;
-    height: 16px;
-    flex-shrink: 0;
-    transition: transform 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
+  .tech-icon {
     filter: grayscale(0.4) opacity(0.85);
   }
-  .dark-theme .tech li img.tech-icon {
+  .dark-theme .tech-icon {
     filter: grayscale(0.3) brightness(1.1) opacity(0.85);
   }
-  .dark-theme .tech li img.tech-icon[alt="Vercel"],
-  .dark-theme .tech li img.tech-icon[alt="LaTeX"],
-  .dark-theme .tech li img.tech-icon[alt="Bash"],
-  .dark-theme .tech li img.tech-icon[alt="Three.js"] {
+  .dark-theme .tech-icon[alt="Vercel"],
+  .dark-theme .tech-icon[alt="LaTeX"],
+  .dark-theme .tech-icon[alt="Bash"],
+  .dark-theme .tech-icon[alt="Three.js"] {
     filter: invert(1) opacity(0.85);
   }
-  .tech li:hover img.tech-icon {
+  .tech li:hover .tech-icon {
     filter: none !important;
     transform: scale(1.15);
     opacity: 1;
   }
-  .tech li:hover {
-    color: var(--fg);
-  }
 
-  footer {
-    border-top: 1px solid var(--border);
-    padding-top: 2.5rem;
-    padding-bottom: 2.5rem;
-    margin-top: 5rem;
-    font-size: 0.85rem;
-    color: var(--muted);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1.25rem;
-  }
-  .footer-copy {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-  }
-  .footer-bullet {
-    opacity: 0.4;
-  }
-  .back-to-top-btn {
-    background: transparent;
-    border: 1px solid var(--border);
-    border-radius: 9999px;
-    padding: 0.35rem 0.85rem;
-    color: var(--muted);
-    font-family: 'Inter', sans-serif;
-    font-size: 0.8rem;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    transition: all 0.2s ease;
-  }
-  .back-to-top-btn:hover {
-    color: var(--fg);
-    border-color: var(--fg);
-    background: var(--border);
-    transform: translateY(-2px);
-  }
-
-  @media (max-width: 640px) {
-    body { padding: 4rem 1.5rem 2rem; }
-    header { margin-bottom: 3rem; }
-    section { margin-bottom: 4rem; }
-    .tech { grid-template-columns: repeat(2, 1fr); }
-  }
-
-  @media (max-width: 480px) {
-    .tabs {
-      gap: 1rem;
-    }
-    .tab-btn {
-      font-size: 0.75rem;
-    }
-    .projects-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .tabs {
-    display: flex;
-    gap: 2rem;
-    margin-bottom: 2.5rem;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 0.75rem;
-  }
-  .tab-btn {
-    background: none;
-    border: none;
-    font-family: 'Inter', -apple-system, sans-serif;
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--muted);
-    cursor: pointer;
-    padding: 0.25rem 0;
-    position: relative;
-    font-weight: 400;
-    transition: color 0.2s ease;
-  }
-  .tab-btn:hover {
-    color: var(--fg);
-  }
   .tab-btn::after {
     content: '';
     position: absolute;
@@ -418,36 +174,9 @@
     display: block;
     animation: tabFadeIn 0.4s ease-out forwards;
   }
-  @keyframes tabFadeIn {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
 
-  .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1.5rem;
-    margin-top: 1.5rem;
-  }
   .project-card {
-    background: transparent;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 1.5rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
-    text-decoration: none;
-    color: inherit;
-    height: 100%;
-    opacity: 0;
     animation: cardFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-  .project-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--accent);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.02);
   }
   .project-card:nth-child(1) { animation-delay: 0.04s; }
   .project-card:nth-child(2) { animation-delay: 0.08s; }
@@ -459,236 +188,8 @@
   .project-card:nth-child(8) { animation-delay: 0.32s; }
   .project-card:nth-child(n+9) { animation-delay: 0.36s; }
 
-  @keyframes cardFadeIn {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @media (prefers-color-scheme: dark) {
-    .project-card:hover {
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-    }
-  }
-  .project-title {
-    font-family: 'Instrument Serif', serif;
-    font-size: 1.6rem;
-    font-weight: 400;
-    line-height: 1.2;
-    margin-bottom: 0.75rem;
-    color: var(--fg);
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-  }
-  .project-title .arrow {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.9rem;
-    color: var(--muted);
-    transition: transform 0.3s ease, color 0.3s ease;
-  }
-  .project-card:hover .project-title .arrow {
-    transform: translate(2px, -2px);
-    color: var(--accent);
-  }
-  .project-desc {
-    font-size: 0.9rem;
-    color: var(--muted);
-    margin-bottom: 0.75rem;
-    flex-grow: 1;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    line-height: 1.5;
-  }
-  .project-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.75rem;
-    color: var(--muted);
-    border-top: 1px solid var(--border);
-    padding-top: 0.75rem;
-    margin-top: auto;
-  }
-  .project-lang {
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
-  }
-  .project-lang-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--muted);
-  }
-  .project-stars {
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-  }
-
-  .skeleton-card {
-    background: transparent;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 1.5rem;
-    min-height: 180px;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-  .skeleton-line {
-    background: var(--border);
-    border-radius: 2px;
-    animation: skeleton-pulse 1.5s infinite ease-in-out;
-  }
-  .skeleton-title {
-    width: 60%;
-    height: 24px;
-    margin-bottom: 0.75rem;
-  }
-  .skeleton-desc-1 {
-    width: 90%;
-    height: 14px;
-    margin-bottom: 0.5rem;
-  }
-  .skeleton-desc-2 {
-    width: 75%;
-    height: 14px;
-    margin-bottom: 1.5rem;
-  }
-  .skeleton-footer {
-    width: 100%;
-    height: 16px;
-    margin-top: auto;
-  }
-  @keyframes skeleton-pulse {
-    0% { opacity: 0.6; }
-    50% { opacity: 1; }
-    100% { opacity: 0.6; }
-  }
-
-  .projects-message {
-    text-align: center;
-    padding: 3rem 1.5rem;
-    border: 1px dashed var(--border);
-    border-radius: 4px;
-    color: var(--muted);
-  }
-  .projects-message p {
-    margin-bottom: 1rem;
-    font-size: 0.95rem;
-  }
-  .retry-btn {
-    background: var(--fg);
-    color: var(--bg);
-    border: none;
-    padding: 0.5rem 1rem;
-    font-size: 0.8rem;
-    border-radius: 2px;
-    cursor: pointer;
-    font-family: 'Inter', sans-serif;
-    letter-spacing: 0.05em;
-    transition: opacity 0.2s ease;
-  }
-  .retry-btn:hover {
-    opacity: 0.9;
-  }
-  .retry-btn-secondary {
-    background: transparent;
-    border: 1px solid var(--border);
-    color: var(--fg);
-    text-decoration: none;
-    display: inline-block;
-    padding: 0.5rem 1rem;
-    font-size: 0.8rem;
-    border-radius: 2px;
-    cursor: pointer;
-    font-family: 'Inter', sans-serif;
-    letter-spacing: 0.05em;
-    transition: background-color 0.2s ease;
-  }
-  .retry-btn-secondary:hover {
-    background-color: var(--border);
-  }
-
-
-
-  .cmd-palette {
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    z-index: 1000;
-    display: none;
-    align-items: flex-start;
-    justify-content: center;
-    padding-top: 15vh;
-  }
   .cmd-palette.open {
     display: flex;
-  }
-  .cmd-palette-backdrop {
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    background: rgba(10, 10, 10, 0.4);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-    animation: cmdFadeIn 0.2s ease-out forwards;
-  }
-  @keyframes cmdFadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-  .cmd-palette-modal {
-    position: relative;
-    width: 100%;
-    max-width: 540px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    animation: cmdSlideDown 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    z-index: 1001;
-  }
-  @keyframes cmdSlideDown {
-    from { opacity: 0; transform: translateY(-15px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .cmd-input-container {
-    display: flex;
-    align-items: center;
-    border-bottom: 1px solid var(--border);
-    padding: 0.85rem 1.25rem;
-    gap: 0.75rem;
-  }
-  .cmd-search-icon {
-    color: var(--muted);
-    flex-shrink: 0;
-  }
-  .cmd-input {
-    width: 100%;
-    background: transparent;
-    border: none;
-    outline: none;
-    color: var(--fg);
-    font-family: 'Inter', -apple-system, sans-serif;
-    font-size: 0.95rem;
-    font-weight: 300;
-  }
-  .cmd-input::placeholder {
-    color: var(--muted);
-    opacity: 0.7;
-  }
-  .cmd-list {
-    max-height: 300px;
-    overflow-y: auto;
-    padding: 0.5rem;
   }
   .cmd-list::-webkit-scrollbar {
     width: 5px;
@@ -700,195 +201,19 @@
     background: var(--border);
     border-radius: 3px;
   }
-  .cmd-group-title {
-    font-size: 0.65rem;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--muted);
-    padding: 0.6rem 0.75rem 0.3rem;
-    font-weight: 500;
-  }
-  .cmd-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.6rem 0.75rem;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 0.85rem;
-    color: var(--fg);
-    transition: background 0.1s ease;
-  }
-  .cmd-item-content {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-  .cmd-item-icon {
-    color: var(--muted);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 20px;
-    height: 20px;
-  }
-  .cmd-item-title {
-    font-weight: 400;
-  }
-  .cmd-item-subtitle {
-    font-size: 0.75rem;
-    color: var(--muted);
-    margin-top: 0.1rem;
-  }
   .cmd-item.active {
     background: var(--border);
   }
   .cmd-item.active .cmd-item-icon {
     color: var(--accent);
   }
-  .cmd-shortcut {
-    font-size: 0.65rem;
-    color: var(--muted);
-    background: var(--border);
-    padding: 0.15rem 0.35rem;
-    border-radius: 3px;
-    font-family: 'Inter', sans-serif;
-  }
-  .cmd-palette-footer {
-    display: flex;
-    align-items: center;
-    gap: 1.25rem;
-    padding: 0.75rem 1.25rem;
-    border-top: 1px solid var(--border);
-    font-size: 0.65rem;
-    color: var(--muted);
-    background: rgba(0, 0, 0, 0.01);
-  }
-  @media (prefers-color-scheme: dark) {
-    .cmd-palette-backdrop {
-      background: rgba(0, 0, 0, 0.6);
-    }
-  }
-  @media (max-width: 640px) {
-    .cmd-palette {
-      padding-top: 8vh;
-      padding-left: 1rem;
-      padding-right: 1rem;
-    }
-    .cmd-shortcut {
-      display: none;
-    }
-  }
 
-
-
-  .cmd-tip {
-    font-size: 0.8rem;
-    color: var(--muted);
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-  }
-  kbd {
-    background: var(--border);
-    border: 1px solid var(--border);
-    border-radius: 3px;
-    padding: 0.1rem 0.35rem;
-    font-family: 'Inter', sans-serif;
-    font-size: 0.7rem;
-    color: var(--fg);
-    box-shadow: 0 1px 1px rgba(0,0,0,0.05);
-  }
-
-  .toast {
-    position: fixed;
-    bottom: 2rem;
-    left: 50%;
-    transform: translateX(-50%) translateY(20px);
-    background: var(--fg);
-    color: var(--bg);
-    padding: 0.6rem 1.25rem;
-    font-size: 0.8rem;
-    border-radius: 4px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-    z-index: 1100;
-    opacity: 0;
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
-    pointer-events: none;
-    font-family: 'Inter', sans-serif;
-  }
   .toast.show {
     opacity: 1;
     transform: translateX(-50%) translateY(0);
   }
 
-  .lang-widget {
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 1.5rem;
-    margin-bottom: 2rem;
-    background: transparent;
-  }
-  .lang-widget-title {
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--muted);
-    margin-bottom: 1rem;
-    font-weight: 500;
-  }
-  .lang-bar {
-    height: 8px;
-    display: flex;
-    border-radius: 4px;
-    overflow: hidden;
-    background: var(--border);
-    margin-bottom: 1.25rem;
-  }
-  .lang-segment {
-    height: 100%;
-    cursor: pointer;
-    transition: opacity 0.2s ease, transform 0.2s ease;
-  }
-  .lang-segment:hover {
-    opacity: 0.85;
-  }
-  .lang-legends {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem 1.5rem;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-  .lang-legend-item {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-size: 0.8rem;
-    color: var(--fg);
-    cursor: pointer;
-    padding: 0.2rem 0.5rem;
-    border-radius: 4px;
-    transition: opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
-    border: 1px solid transparent;
-  }
-  .lang-legend-item:hover {
-    background-color: var(--border);
-  }
-  .lang-legend-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-  }
-  .lang-legend-pct {
-    color: var(--muted);
-    font-weight: 300;
-  }
-  
-  .lang-widget.has-active-filter .lang-segment:not(.active) {
-    opacity: 0.3;
-  }
+  .lang-widget.has-active-filter .lang-segment:not(.active),
   .lang-widget.has-active-filter .lang-legend-item:not(.active) {
     opacity: 0.3;
   }
@@ -900,205 +225,23 @@
   .lang-segment.active {
     opacity: 1 !important;
   }
-  
-  .projects-filter-wrapper {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    margin-bottom: 2rem;
-  }
-  
-  .search-container {
-    position: relative;
-    display: flex;
-    align-items: center;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    background: transparent;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    padding: 0 1rem;
-  }
-  
-  .search-container:focus-within {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 1px var(--accent);
-  }
-  
-  .search-input-icon {
-    color: var(--muted);
-    margin-right: 0.75rem;
-    flex-shrink: 0;
-  }
-  
-  .search-input {
-    width: 100%;
-    height: 2.75rem;
-    background: transparent;
-    border: none;
-    outline: none;
-    color: var(--fg);
-    font-family: 'Inter', sans-serif;
-    font-size: 0.95rem;
-    font-weight: 300;
-  }
-  
-  .search-input::placeholder {
-    color: var(--muted);
-    opacity: 0.7;
-  }
-  
-  .search-clear-btn {
-    background: none;
-    border: none;
-    color: var(--muted);
-    cursor: pointer;
-    font-size: 1.25rem;
-    padding: 0.25rem;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    transition: color 0.2s ease;
-  }
-  
-  .search-clear-btn:hover {
-    color: var(--fg);
-  }
-  
-  .filter-status-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    font-size: 0.85rem;
-    color: var(--muted);
-  }
-  
-  .active-filters-list {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-  }
-  
-  .filter-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    background: var(--border);
-    color: var(--fg);
-    padding: 0.2rem 0.6rem;
-    border-radius: 12px;
-    font-size: 0.75rem;
-    font-weight: 400;
-  }
-  
-  .filter-badge-close {
-    background: none;
-    border: none;
-    color: var(--muted);
-    cursor: pointer;
-    font-size: 1rem;
-    line-height: 1;
-    padding: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: color 0.2s ease;
-  }
-  
-  .filter-badge-close:hover {
-    color: var(--accent);
-  }
-  
-  .filter-results-count {
-    font-size: 0.8rem;
-    color: var(--muted);
-  }
-  
-  .projects-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-bottom: 2.5rem;
-  }
-  .projects-header h2 {
-    margin-bottom: 0;
-  }
-  .projects-stats {
-    display: flex;
-    align-items: center;
-    gap: 1.25rem;
-    background: transparent;
-    padding: 0.4rem 0.85rem;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-  }
-  .stat-item {
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
-    font-size: 0.85rem;
-    color: var(--fg);
-  }
-  .stat-num {
-    font-weight: 500;
-    color: var(--accent);
-  }
-  .stat-label {
-    font-size: 0.75rem;
-    color: var(--muted);
-  }
-  .stat-divider {
-    width: 1px;
-    height: 12px;
-    background: var(--border);
-  }
-
-
-
-  .project-topics {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
-    margin-top: 0.4rem;
-    margin-bottom: 1.25rem;
-  }
-  .topic-badge {
-    font-size: 0.7rem;
-    background: var(--border);
-    color: var(--muted);
-    padding: 0.1rem 0.45rem;
-    border-radius: 10px;
-    font-weight: 300;
-    transition: color 0.2s ease;
-  }
-  .project-card:hover .topic-badge {
-    color: var(--fg);
-  }
-  .project-stats-meta {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
 </style>
 </head>
-<body>
+<body class="pt-20 px-8 pb-12 max-sm:pt-16 max-sm:px-6 max-sm:pb-8">
+  <div id="scroll-progress" class="fixed top-0 left-0 h-[2px] bg-[var(--accent)] z-[950] w-0 transition-[width] duration-75 ease-out pointer-events-none" aria-hidden="true"></div>
 
-  <div id="cmd-palette" class="cmd-palette" aria-hidden="true" role="dialog">
-    <div class="cmd-palette-backdrop"></div>
-    <div class="cmd-palette-modal">
-      <div class="cmd-input-container">
-        <svg class="cmd-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <div id="cmd-palette" class="cmd-palette fixed inset-0 z-[1000] hidden items-start justify-center pt-[15vh] max-sm:pt-[8vh] max-sm:px-4" aria-hidden="true" role="dialog">
+    <div class="cmd-palette-backdrop absolute inset-0 bg-black/40 dark:bg-black/60 backdrop-blur-[4px] animate-[cmdFadeIn_0.2s_ease-out_forwards]"></div>
+    <div class="relative w-full max-w-[540px] bg-[var(--bg)] border border-[var(--border)] rounded-lg shadow-[0_20px_40px_rgba(0,0,0,0.1)] flex flex-col overflow-hidden animate-[cmdSlideDown_0.35s_cubic-bezier(0.16,1,0.3,1)_forwards] z-[1001]">
+      <div class="flex items-center border-b border-[var(--border)] py-[0.85rem] px-5 gap-3">
+        <svg class="text-[var(--muted)] shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          <path d="m21 21-4.3-4.3"></path>
         </svg>
-        <input type="text" id="cmd-input" class="cmd-input" placeholder="Type a command or search..." autocomplete="off">
+        <input type="text" id="cmd-input" class="w-full bg-transparent border-none outline-none text-[var(--fg)] font-sans text-[0.95rem] font-light placeholder:text-[var(--muted)] placeholder:opacity-70" placeholder="Type a command or search..." autocomplete="off">
       </div>
-      <div id="cmd-list" class="cmd-list"></div>
-      <div class="cmd-palette-footer">
+      <div id="cmd-list" class="cmd-list max-h-[300px] overflow-y-auto p-2"></div>
+      <div class="flex items-center gap-5 py-3 px-5 border-t border-[var(--border)] text-[0.65rem] text-[var(--muted)] bg-black/[0.01]">
         <span>↑↓ to navigate</span>
         <span>enter to select</span>
         <span>esc to close</span>
@@ -1106,165 +249,172 @@
     </div>
   </div>
 
-  <div class="floating-actions" role="region" aria-label="Quick actions">
-    <button id="cmd-trigger-btn" class="floating-action-btn" aria-label="Search (⌘K)" data-tooltip="Search (⌘K)">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <div class="fixed top-6 right-7 max-sm:top-4 max-sm:right-4 z-[900] flex items-center gap-1 py-[0.3rem] px-[0.4rem] bg-[rgba(245,244,240,0.8)] dark:bg-[rgba(15,15,14,0.8)] backdrop-blur-md border border-[var(--border)] rounded-full shadow-[0_4px_20px_rgba(0,0,0,0.05)] dark:shadow-[0_4px_20px_rgba(0,0,0,0.3)] transition-[background,border-color,box-shadow] duration-300" role="region" aria-label="Quick actions">
+    <button id="cmd-trigger-btn" class="floating-action-btn w-[34px] h-[34px] rounded-full bg-transparent border-none text-[var(--fg)] inline-flex items-center justify-center cursor-pointer relative transition-all duration-200 hover:bg-[var(--border)] hover:text-[var(--fg)] hover:scale-[1.08]" aria-label="Search (⌘K)" data-tooltip="Search (⌘K)">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="11" cy="11" r="8"></circle>
-        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        <path d="m21 21-4.3-4.3"></path>
       </svg>
     </button>
-    <div class="floating-divider"></div>
-    <button id="theme-toggle-btn" class="floating-action-btn" aria-label="Toggle theme">
+    <div class="w-px h-4 bg-[var(--border)]"></div>
+    <button id="share-btn" class="floating-action-btn w-[34px] h-[34px] rounded-full bg-transparent border-none text-[var(--fg)] inline-flex items-center justify-center cursor-pointer relative transition-all duration-200 hover:bg-[var(--border)] hover:text-[var(--fg)] hover:scale-[1.08]" aria-label="Copy portfolio link" data-tooltip="Copy Link">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+      </svg>
+    </button>
+    <div class="w-px h-4 bg-[var(--border)]"></div>
+    <button id="theme-toggle-btn" class="floating-action-btn w-[34px] h-[34px] rounded-full bg-transparent border-none text-[var(--fg)] inline-flex items-center justify-center cursor-pointer relative transition-all duration-200 hover:bg-[var(--border)] hover:text-[var(--fg)] hover:scale-[1.08]" aria-label="Toggle theme">
     </button>
   </div>
 
-  <div class="container">
-    <header>
-      <h1>Akshdeep<br>Singh.</h1>
-      <p class="tagline">
-        Full Stack Engineer, <em>Data Analyst</em>, &amp; <em>Automation Architect</em> — building high-performance web systems, data pipelines, and intelligent tools.
+  <div class="max-w-[720px] mx-auto">
+    <header class="mb-16 max-sm:mb-12">
+      <h1 class="font-serif font-normal text-[clamp(3.5rem,9vw,6rem)] leading-[0.95] tracking-[-0.02em] mb-8 animate-[fadeIn_1s_ease-out]">Akshdeep<br>Singh.</h1>
+      <p class="text-[1.125rem] text-[var(--muted)] max-w-[480px] leading-[1.6]">
+        Full Stack Engineer, <em class="font-serif italic text-[var(--fg)]">Data Analyst</em>, &amp; <em class="font-serif italic text-[var(--fg)]">Automation Architect</em> — building high-performance web systems, data pipelines, and intelligent tools.
       </p>
-      <nav class="meta">
-        <div class="meta-links">
-          <a href="https://github.com/akshdeepsingh7" target="_blank" rel="noopener">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+      <nav class="mt-8">
+        <div class="flex items-center gap-[0.65rem] flex-wrap">
+          <a href="https://github.com/akshdeepsingh7" target="_blank" rel="noopener" class="group bg-transparent border border-[var(--border)] rounded-full py-[0.45rem] px-[0.95rem] text-[var(--fg)] font-sans text-[0.85rem] font-normal no-underline inline-flex items-center gap-2 leading-none transition-all duration-[250ms] ease-[cubic-bezier(0.16,1,0.3,1)] relative hover:border-[var(--accent)] hover:text-[var(--accent)] hover:-translate-y-0.5 hover:shadow-[0_4px_12px_rgba(184,74,46,0.12)]">
+            <svg class="shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
             </svg>
             <span>GitHub</span>
-            <svg class="ext-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            <svg class="shrink-0 opacity-60 transition-all duration-[250ms] ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100 group-hover:text-[var(--accent)]" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
           </a>
-          <a href="https://linkedin.com/in/akshdeep--singh" target="_blank" rel="noopener">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+          <a href="https://linkedin.com/in/akshdeep--singh" target="_blank" rel="noopener" class="group bg-transparent border border-[var(--border)] rounded-full py-[0.45rem] px-[0.95rem] text-[var(--fg)] font-sans text-[0.85rem] font-normal no-underline inline-flex items-center gap-2 leading-none transition-all duration-[250ms] ease-[cubic-bezier(0.16,1,0.3,1)] relative hover:border-[var(--accent)] hover:text-[var(--accent)] hover:-translate-y-0.5 hover:shadow-[0_4px_12px_rgba(184,74,46,0.12)]">
+            <svg class="shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
               <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
             </svg>
             <span>LinkedIn</span>
-            <svg class="ext-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            <svg class="shrink-0 opacity-60 transition-all duration-[250ms] ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100 group-hover:text-[var(--accent)]" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
           </a>
-          <a href="https://x.com/Akshdeep_Singh7" target="_blank" rel="noopener">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+          <a href="https://x.com/Akshdeep_Singh7" target="_blank" rel="noopener" class="group bg-transparent border border-[var(--border)] rounded-full py-[0.45rem] px-[0.95rem] text-[var(--fg)] font-sans text-[0.85rem] font-normal no-underline inline-flex items-center gap-2 leading-none transition-all duration-[250ms] ease-[cubic-bezier(0.16,1,0.3,1)] relative hover:border-[var(--accent)] hover:text-[var(--accent)] hover:-translate-y-0.5 hover:shadow-[0_4px_12px_rgba(184,74,46,0.12)]">
+            <svg class="shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
               <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
             </svg>
             <span>X / Twitter</span>
-            <svg class="ext-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            <svg class="shrink-0 opacity-60 transition-all duration-[250ms] ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100 group-hover:text-[var(--accent)]" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
           </a>
         </div>
       </nav>
     </header>
 
-    <div class="tabs" role="tablist" aria-label="Portfolio sections">
-      <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="stack-panel" id="tab-stack" data-tab="stack">01. Tech Stack</button>
-      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="projects-panel" id="tab-projects" data-tab="projects">02. GitHub Projects</button>
+    <div class="tabs flex gap-8 max-[480px]:gap-4 mb-10 border-b border-[var(--border)] pb-3" role="tablist" aria-label="Portfolio sections">
+      <button class="tab-btn active bg-transparent border-none font-sans text-[0.85rem] max-[480px]:text-xs uppercase tracking-[0.12em] text-[var(--muted)] cursor-pointer py-1 px-0 relative font-normal transition-colors duration-200 hover:text-[var(--fg)]" role="tab" aria-selected="true" aria-controls="stack-panel" id="tab-stack" data-tab="stack">01. Tech Stack</button>
+      <button class="tab-btn bg-transparent border-none font-sans text-[0.85rem] max-[480px]:text-xs uppercase tracking-[0.12em] text-[var(--muted)] cursor-pointer py-1 px-0 relative font-normal transition-colors duration-200 hover:text-[var(--fg)]" role="tab" aria-selected="false" aria-controls="projects-panel" id="tab-projects" data-tab="projects">02. GitHub Projects</button>
     </div>
 
     <div id="stack-panel" class="tab-panel active" role="tabpanel" aria-labelledby="tab-stack">
-      <section id="stack">
-        <h2><span class="num">01</span> Technology Stack</h2>
+      <section id="stack" class="mb-24 max-sm:mb-16">
+        <h2 class="font-serif font-normal text-[2.25rem] mb-10 tracking-[-0.01em] flex items-baseline gap-4"><span class="font-sans text-xs tracking-[0.1em] text-[var(--muted)] font-normal">01</span> Technology Stack</h2>
 
-        <h3>Languages &amp; Scripting</h3>
-        <ul class="tech">
-          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/go/go-original.svg" class="tech-icon" width="16" height="16" alt="Go"><span>Go</span></li>
-          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" class="tech-icon" width="16" height="16" alt="Python"><span>Python</span></li>
-          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" class="tech-icon" width="16" height="16" alt="JavaScript"><span>JavaScript</span></li>
-          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" class="tech-icon" width="16" height="16" alt="PHP"><span>PHP</span></li>
-          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bash/bash-original.svg" class="tech-icon" width="16" height="16" alt="Bash"><span>Bash Script</span></li>
+        <h3 class="font-medium text-xs uppercase tracking-[0.15em] text-[var(--muted)] mb-3 mt-0 pb-2 border-b border-[var(--border)]">Languages &amp; Scripting</h3>
+        <ul class="tech grid grid-cols-[repeat(auto-fill,minmax(140px,1fr))] max-sm:grid-cols-2 gap-x-2 gap-y-[0.4rem] pt-2 list-none">
+          <li class="py-1.5 px-2.5 -mx-2.5 rounded-md text-[var(--fg)] text-[0.95rem] font-light transition-all duration-200 hover:bg-[var(--border)]/50 cursor-default inline-flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/go/go-original.svg" class="tech-icon w-4 h-4 shrink-0 transition-all duration-200" width="16" height="16" alt="Go"><span>Go</span></li>
+          <li class="py-1.5 px-2.5 -mx-2.5 rounded-md text-[var(--fg)] text-[0.95rem] font-light transition-all duration-200 hover:bg-[var(--border)]/50 cursor-default inline-flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" class="tech-icon w-4 h-4 shrink-0 transition-all duration-200" width="16" height="16" alt="Python"><span>Python</span></li>
+          <li class="py-1.5 px-2.5 -mx-2.5 rounded-md text-[var(--fg)] text-[0.95rem] font-light transition-all duration-200 hover:bg-[var(--border)]/50 cursor-default inline-flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" class="tech-icon w-4 h-4 shrink-0 transition-all duration-200" width="16" height="16" alt="JavaScript"><span>JavaScript</span></li>
+          <li class="py-1.5 px-2.5 -mx-2.5 rounded-md text-[var(--fg)] text-[0.95rem] font-light transition-all duration-200 hover:bg-[var(--border)]/50 cursor-default inline-flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" class="tech-icon w-4 h-4 shrink-0 transition-all duration-200" width="16" height="16" alt="PHP"><span>PHP</span></li>
+          <li class="py-1.5 px-2.5 -mx-2.5 rounded-md text-[var(--fg)] text-[0.95rem] font-light transition-all duration-200 hover:bg-[var(--border)]/50 cursor-default inline-flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bash/bash-original.svg" class="tech-icon w-4 h-4 shrink-0 transition-all duration-200" width="16" height="16" alt="Bash"><span>Bash Script</span></li>
         </ul>
 
-        <h3>Frontend &amp; Design</h3>
-        <ul class="tech">
-          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" class="tech-icon" width="16" height="16" alt="HTML5"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" class="tech-icon" width="16" height="16" alt="CSS3"><span>HTML5 / CSS3</span></li>
-          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" class="tech-icon" width="16" height="16" alt="Tailwind CSS"><span>Tailwind CSS</span></li>
-          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg" class="tech-icon" width="16" height="16" alt="Bootstrap"><span>Bootstrap</span></li>
-          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/threejs/threejs-original.svg" class="tech-icon" width="16" height="16" alt="Three.js"><span>Three.js</span></li>
+        <h3 class="font-medium text-xs uppercase tracking-[0.15em] text-[var(--muted)] mb-3 mt-10 pb-2 border-b border-[var(--border)]">Frontend &amp; Design</h3>
+        <ul class="tech grid grid-cols-[repeat(auto-fill,minmax(140px,1fr))] max-sm:grid-cols-2 gap-x-2 gap-y-[0.4rem] pt-2 list-none">
+          <li class="py-1.5 px-2.5 -mx-2.5 rounded-md text-[var(--fg)] text-[0.95rem] font-light transition-all duration-200 hover:bg-[var(--border)]/50 cursor-default inline-flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" class="tech-icon w-4 h-4 shrink-0 transition-all duration-200" width="16" height="16" alt="HTML5"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" class="tech-icon w-4 h-4 shrink-0 transition-all duration-200" width="16" height="16" alt="CSS3"><span>HTML5 / CSS3</span></li>
+          <li class="py-1.5 px-2.5 -mx-2.5 rounded-md text-[var(--fg)] text-[0.95rem] font-light transition-all duration-200 hover:bg-[var(--border)]/50 cursor-default inline-flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" class="tech-icon w-4 h-4 shrink-0 transition-all duration-200" width="16" height="16" alt="Tailwind CSS"><span>Tailwind CSS</span></li>
+          <li class="py-1.5 px-2.5 -mx-2.5 rounded-md text-[var(--fg)] text-[0.95rem] font-light transition-all duration-200 hover:bg-[var(--border)]/50 cursor-default inline-flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg" class="tech-icon w-4 h-4 shrink-0 transition-all duration-200" width="16" height="16" alt="Bootstrap"><span>Bootstrap</span></li>
+          <li class="py-1.5 px-2.5 -mx-2.5 rounded-md text-[var(--fg)] text-[0.95rem] font-light transition-all duration-200 hover:bg-[var(--border)]/50 cursor-default inline-flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/threejs/threejs-original.svg" class="tech-icon w-4 h-4 shrink-0 transition-all duration-200" width="16" height="16" alt="Three.js"><span>Three.js</span></li>
         </ul>
 
-        <h3>Backend &amp; Databases</h3>
-        <ul class="tech">
-          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg" class="tech-icon" width="16" height="16" alt="Supabase"><span>Supabase</span></li>
-          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-plain.svg" class="tech-icon" width="16" height="16" alt="Firebase"><span>Firebase</span></li>
-          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" class="tech-icon" width="16" height="16" alt="MySQL"><span>MySQL</span></li>
-          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg" class="tech-icon" width="16" height="16" alt="SQLite"><span>SQLite</span></li>
-          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/wordpress/wordpress-plain.svg" class="tech-icon" width="16" height="16" alt="WordPress"><span>WordPress</span></li>
+        <h3 class="font-medium text-xs uppercase tracking-[0.15em] text-[var(--muted)] mb-3 mt-10 pb-2 border-b border-[var(--border)]">Backend &amp; Databases</h3>
+        <ul class="tech grid grid-cols-[repeat(auto-fill,minmax(140px,1fr))] max-sm:grid-cols-2 gap-x-2 gap-y-[0.4rem] pt-2 list-none">
+          <li class="py-1.5 px-2.5 -mx-2.5 rounded-md text-[var(--fg)] text-[0.95rem] font-light transition-all duration-200 hover:bg-[var(--border)]/50 cursor-default inline-flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg" class="tech-icon w-4 h-4 shrink-0 transition-all duration-200" width="16" height="16" alt="Supabase"><span>Supabase</span></li>
+          <li class="py-1.5 px-2.5 -mx-2.5 rounded-md text-[var(--fg)] text-[0.95rem] font-light transition-all duration-200 hover:bg-[var(--border)]/50 cursor-default inline-flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-plain.svg" class="tech-icon w-4 h-4 shrink-0 transition-all duration-200" width="16" height="16" alt="Firebase"><span>Firebase</span></li>
+          <li class="py-1.5 px-2.5 -mx-2.5 rounded-md text-[var(--fg)] text-[0.95rem] font-light transition-all duration-200 hover:bg-[var(--border)]/50 cursor-default inline-flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" class="tech-icon w-4 h-4 shrink-0 transition-all duration-200" width="16" height="16" alt="MySQL"><span>MySQL</span></li>
+          <li class="py-1.5 px-2.5 -mx-2.5 rounded-md text-[var(--fg)] text-[0.95rem] font-light transition-all duration-200 hover:bg-[var(--border)]/50 cursor-default inline-flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg" class="tech-icon w-4 h-4 shrink-0 transition-all duration-200" width="16" height="16" alt="SQLite"><span>SQLite</span></li>
+          <li class="py-1.5 px-2.5 -mx-2.5 rounded-md text-[var(--fg)] text-[0.95rem] font-light transition-all duration-200 hover:bg-[var(--border)]/50 cursor-default inline-flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/wordpress/wordpress-plain.svg" class="tech-icon w-4 h-4 shrink-0 transition-all duration-200" width="16" height="16" alt="WordPress"><span>WordPress</span></li>
         </ul>
 
-        <h3>Cloud &amp; DevOps</h3>
-        <ul class="tech">
-          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" class="tech-icon" width="16" height="16" alt="AWS"><span>AWS</span></li>
-          <li><img src="https://cdn.simpleicons.org/cloudflare" class="tech-icon" width="16" height="16" alt="Cloudflare"><span>Cloudflare</span></li>
-          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vercel/vercel-original.svg" class="tech-icon" width="16" height="16" alt="Vercel"><span>Vercel</span></li>
-          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/netlify/netlify-original.svg" class="tech-icon" width="16" height="16" alt="Netlify"><span>Netlify</span></li>
-          <li><img src="https://cdn.simpleicons.org/githubactions" class="tech-icon" width="16" height="16" alt="GitHub Actions"><span>GitHub Actions</span></li>
+        <h3 class="font-medium text-xs uppercase tracking-[0.15em] text-[var(--muted)] mb-3 mt-10 pb-2 border-b border-[var(--border)]">Cloud &amp; DevOps</h3>
+        <ul class="tech grid grid-cols-[repeat(auto-fill,minmax(140px,1fr))] max-sm:grid-cols-2 gap-x-2 gap-y-[0.4rem] pt-2 list-none">
+          <li class="py-1.5 px-2.5 -mx-2.5 rounded-md text-[var(--fg)] text-[0.95rem] font-light transition-all duration-200 hover:bg-[var(--border)]/50 cursor-default inline-flex items-center gap-2"><svg class="tech-icon w-4 h-4 shrink-0 transition-all duration-200" width="16" height="16" viewBox="0 0 24 24" aria-label="AWS"><path fill="currentColor" d="M6.763 10.036c0 .296.032.535.088.71.064.176.144.368.256.576.04.063.056.127.056.183 0 .08-.048.16-.152.24l-.503.335a.383.383 0 0 1-.208.072c-.08 0-.16-.04-.239-.112a2.47 2.47 0 0 1-.287-.375 6.18 6.18 0 0 1-.248-.471c-.622.734-1.405 1.101-2.347 1.101-.67 0-1.205-.191-1.596-.574-.391-.384-.59-.894-.59-1.533 0-.678.239-1.23.726-1.644.487-.415 1.133-.623 1.955-.623.272 0 .551.024.846.064.296.04.6.104.918.176v-.583c0-.607-.127-1.03-.375-1.277-.255-.248-.686-.367-1.3-.367-.28 0-.568.031-.863.103-.295.072-.583.16-.862.272a2.287 2.287 0 0 1-.28.104.488.488 0 0 1-.127.023c-.112 0-.168-.08-.168-.247v-.391c0-.128.016-.224.056-.28a.597.597 0 0 1 .224-.167c.279-.144.614-.264 1.005-.36a4.84 4.84 0 0 1 1.246-.151c.95 0 1.644.216 2.091.647.439.43.662 1.085.662 1.963v2.586zm-3.24 1.214c.263 0 .534-.048.822-.144.287-.096.543-.271.758-.51.128-.152.224-.32.272-.512.047-.191.08-.423.08-.694v-.335a6.66 6.66 0 0 0-.735-.136 6.02 6.02 0 0 0-.75-.048c-.535 0-.926.104-1.19.32-.263.215-.39.518-.39.917 0 .375.095.655.295.846.191.2.47.296.838.296zm6.41.862c-.144 0-.24-.024-.304-.08-.064-.048-.12-.16-.168-.311L7.586 5.55a1.398 1.398 0 0 1-.072-.32c0-.128.064-.2.191-.2h.783c.151 0 .255.025.31.08.065.048.113.16.16.312l1.342 5.284 1.245-5.284c.04-.16.088-.264.151-.312a.549.549 0 0 1 .32-.08h.638c.152 0 .256.025.32.08.063.048.12.16.151.312l1.261 5.348 1.381-5.348c.048-.16.104-.264.16-.312a.52.52 0 0 1 .311-.08h.743c.127 0 .2.065.2.2 0 .04-.009.08-.017.128a1.137 1.137 0 0 1-.056.2l-1.923 6.17c-.048.16-.104.263-.168.311a.51.51 0 0 1-.303.08h-.687c-.151 0-.255-.024-.32-.08-.063-.056-.119-.16-.15-.32l-1.238-5.148-1.23 5.14c-.04.16-.087.264-.15.32-.065.056-.176.08-.32.08zm10.256.215c-.415 0-.83-.048-1.229-.143-.399-.096-.71-.2-.918-.32-.128-.071-.215-.151-.247-.223a.563.563 0 0 1-.048-.224v-.407c0-.167.064-.247.183-.247.048 0 .096.008.144.024.048.016.12.048.2.08.271.12.566.215.878.279.319.064.63.096.95.096.502 0 .894-.088 1.165-.264a.86.86 0 0 0 .415-.758.777.777 0 0 0-.215-.559c-.144-.151-.416-.287-.807-.415l-1.157-.36c-.583-.183-1.014-.454-1.277-.813a1.902 1.902 0 0 1-.4-1.158c0-.335.073-.63.216-.886.144-.255.335-.479.575-.654.24-.184.51-.32.83-.415.32-.096.654-.136 1.006-.136.175 0 .359.008.534.032.184.024.351.056.511.088.16.04.312.08.455.127.144.048.256.096.336.144a.69.69 0 0 1 .24.2.43.43 0 0 1 .071.263v.375c0 .168-.064.256-.184.256a.83.83 0 0 1-.303-.096 3.652 3.652 0 0 0-1.532-.311c-.455 0-.815.072-1.062.223-.248.152-.375.383-.375.71 0 .224.08.416.24.567.159.152.454.304.878.44l1.133.358c.575.184.99.44 1.237.767.248.327.368.702.368 1.117 0 .343-.072.655-.208.926-.144.272-.335.511-.583.703-.247.2-.542.343-.886.447-.36.111-.734.167-1.141.167z"/><path fill="#FF9900" fill-rule="evenodd" d="M21.634 15.862c-2.61 1.924-6.393 2.946-9.65 2.946-4.565 0-8.675-1.685-11.787-4.486-.247-.223-.024-.527.272-.351 3.352 1.948 7.5 3.122 11.786 3.122 2.89 0 6.066-.599 8.994-1.836.44-.191.806.287.385.605zm1.086-1.24c-.336-.43-2.203-.207-3.041-.103-.256.032-.296-.191-.064-.351 1.492-1.046 3.935-.742 4.222-.391.288.359-.08 2.81-1.476 3.982-.215.183-.423.088-.327-.152.311-.782 1.022-2.554.686-2.985z" clip-rule="evenodd"/></svg><span>AWS</span></li>
+          <li class="py-1.5 px-2.5 -mx-2.5 rounded-md text-[var(--fg)] text-[0.95rem] font-light transition-all duration-200 hover:bg-[var(--border)]/50 cursor-default inline-flex items-center gap-2"><img src="https://cdn.simpleicons.org/cloudflare" class="tech-icon w-4 h-4 shrink-0 transition-all duration-200" width="16" height="16" alt="Cloudflare"><span>Cloudflare</span></li>
+          <li class="py-1.5 px-2.5 -mx-2.5 rounded-md text-[var(--fg)] text-[0.95rem] font-light transition-all duration-200 hover:bg-[var(--border)]/50 cursor-default inline-flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vercel/vercel-original.svg" class="tech-icon w-4 h-4 shrink-0 transition-all duration-200" width="16" height="16" alt="Vercel"><span>Vercel</span></li>
+          <li class="py-1.5 px-2.5 -mx-2.5 rounded-md text-[var(--fg)] text-[0.95rem] font-light transition-all duration-200 hover:bg-[var(--border)]/50 cursor-default inline-flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/netlify/netlify-original.svg" class="tech-icon w-4 h-4 shrink-0 transition-all duration-200" width="16" height="16" alt="Netlify"><span>Netlify</span></li>
+          <li class="py-1.5 px-2.5 -mx-2.5 rounded-md text-[var(--fg)] text-[0.95rem] font-light transition-all duration-200 hover:bg-[var(--border)]/50 cursor-default inline-flex items-center gap-2"><img src="https://cdn.simpleicons.org/githubactions" class="tech-icon w-4 h-4 shrink-0 transition-all duration-200" width="16" height="16" alt="GitHub Actions"><span>GitHub Actions</span></li>
         </ul>
 
-        <h3>Data Science &amp; Automation</h3>
-        <ul class="tech">
-          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/opencv/opencv-original.svg" class="tech-icon" width="16" height="16" alt="OpenCV"><span>OpenCV</span></li>
-          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pandas/pandas-original.svg" class="tech-icon" width="16" height="16" alt="Pandas"><span>Pandas</span></li>
-          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/numpy/numpy-original.svg" class="tech-icon" width="16" height="16" alt="NumPy"><span>NumPy</span></li>
-          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/latex/latex-original.svg" class="tech-icon" width="16" height="16" alt="LaTeX"><span>LaTeX</span></li>
+        <h3 class="font-medium text-xs uppercase tracking-[0.15em] text-[var(--muted)] mb-3 mt-10 pb-2 border-b border-[var(--border)]">Data Science &amp; Automation</h3>
+        <ul class="tech grid grid-cols-[repeat(auto-fill,minmax(140px,1fr))] max-sm:grid-cols-2 gap-x-2 gap-y-[0.4rem] pt-2 list-none">
+          <li class="py-1.5 px-2.5 -mx-2.5 rounded-md text-[var(--fg)] text-[0.95rem] font-light transition-all duration-200 hover:bg-[var(--border)]/50 cursor-default inline-flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/opencv/opencv-original.svg" class="tech-icon w-4 h-4 shrink-0 transition-all duration-200" width="16" height="16" alt="OpenCV"><span>OpenCV</span></li>
+          <li class="py-1.5 px-2.5 -mx-2.5 rounded-md text-[var(--fg)] text-[0.95rem] font-light transition-all duration-200 hover:bg-[var(--border)]/50 cursor-default inline-flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pandas/pandas-original.svg" class="tech-icon w-4 h-4 shrink-0 transition-all duration-200" width="16" height="16" alt="Pandas"><span>Pandas</span></li>
+          <li class="py-1.5 px-2.5 -mx-2.5 rounded-md text-[var(--fg)] text-[0.95rem] font-light transition-all duration-200 hover:bg-[var(--border)]/50 cursor-default inline-flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/numpy/numpy-original.svg" class="tech-icon w-4 h-4 shrink-0 transition-all duration-200" width="16" height="16" alt="NumPy"><span>NumPy</span></li>
+          <li class="py-1.5 px-2.5 -mx-2.5 rounded-md text-[var(--fg)] text-[0.95rem] font-light transition-all duration-200 hover:bg-[var(--border)]/50 cursor-default inline-flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/latex/latex-original.svg" class="tech-icon w-4 h-4 shrink-0 transition-all duration-200" width="16" height="16" alt="LaTeX"><span>LaTeX</span></li>
         </ul>
       </section>
     </div>
 
     <div id="projects-panel" class="tab-panel" role="tabpanel" aria-labelledby="tab-projects">
-      <section id="projects">
-        <div class="projects-header">
-          <h2><span class="num">02</span> GitHub Projects</h2>
-          <div class="projects-stats" id="projects-stats-bar" style="display: none;">
-            <div class="stat-item"><span class="stat-num" id="stat-total-repos">0</span><span class="stat-label">Repos</span></div>
-            <div class="stat-divider"></div>
-            <div class="stat-item"><span class="stat-num" id="stat-total-stars">0</span><span class="stat-label">Stars</span></div>
-            <div class="stat-divider"></div>
-            <div class="stat-item"><span class="stat-num" id="stat-top-lang">-</span><span class="stat-label">Top Lang</span></div>
+      <section id="projects" class="mb-24 max-sm:mb-16">
+        <div class="flex justify-between items-center flex-wrap gap-4 mb-10">
+          <h2 class="font-serif font-normal text-[2.25rem] mb-0 tracking-[-0.01em] flex items-baseline gap-4"><span class="font-sans text-xs tracking-[0.1em] text-[var(--muted)] font-normal">02</span> GitHub Projects</h2>
+          <div class="items-center gap-5 bg-transparent py-[0.4rem] px-[0.85rem] rounded-md border border-[var(--border)]" id="projects-stats-bar" style="display: none;">
+            <div class="flex items-center gap-[0.35rem] text-[0.85rem] text-[var(--fg)]"><span class="font-medium text-[var(--accent)]" id="stat-total-repos">0</span><span class="text-xs text-[var(--muted)]">Repos</span></div>
+            <div class="w-px h-3 bg-[var(--border)]"></div>
+            <div class="flex items-center gap-[0.35rem] text-[0.85rem] text-[var(--fg)]"><span class="font-medium text-[var(--accent)]" id="stat-total-stars">0</span><span class="text-xs text-[var(--muted)]">Stars</span></div>
+            <div class="w-px h-3 bg-[var(--border)]"></div>
+            <div class="flex items-center gap-[0.35rem] text-[0.85rem] text-[var(--fg)]"><span class="font-medium text-[var(--accent)]" id="stat-top-lang">-</span><span class="text-xs text-[var(--muted)]">Top Lang</span></div>
           </div>
         </div>
 
         <div id="lang-widget-container"></div>
         
-        <div class="projects-filter-wrapper" id="projects-filter-wrapper" style="display: none;">
-          <div class="search-container">
-            <svg class="search-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <div class="flex-col gap-4 mb-8" id="projects-filter-wrapper" style="display: none;">
+          <div class="relative flex items-center border border-[var(--border)] rounded bg-transparent transition-[border-color,box-shadow] duration-200 px-4 focus-within:border-[var(--accent)] focus-within:shadow-[0_0_0_1px_var(--accent)]">
+            <svg class="text-[var(--muted)] mr-3 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              <path d="m21 21-4.3-4.3"></path>
             </svg>
-            <input type="text" id="project-search" class="search-input" placeholder="Search projects by name, description, or topic..." autocomplete="off">
-            <button id="search-clear-btn" class="search-clear-btn" aria-label="Clear search">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            <input type="text" id="project-search" class="w-full h-11 bg-transparent border-none outline-none text-[var(--fg)] font-sans text-[0.95rem] font-light placeholder:text-[var(--muted)] placeholder:opacity-70" placeholder="Search projects by name, description, or topic..." autocomplete="off">
+            <button id="search-clear-btn" class="bg-transparent border-none text-[var(--muted)] cursor-pointer text-[1.25rem] p-1 hidden items-center justify-center transition-colors duration-200 hover:text-[var(--fg)]" aria-label="Clear search">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
             </button>
           </div>
-          <div class="filter-status-row">
-            <div class="active-filters-list">
+          <div class="flex items-center justify-between flex-wrap gap-3 text-[0.85rem] text-[var(--muted)]">
+            <div class="flex items-center gap-2 flex-wrap">
               <span id="filter-status-label">All projects</span>
-              <div id="active-filter-badge" class="filter-badge" style="display: none;">
+              <div id="active-filter-badge" class="items-center gap-[0.35rem] bg-[var(--border)] text-[var(--fg)] py-[0.2rem] px-[0.6rem] rounded-xl text-xs font-normal" style="display: none;">
                 <span id="active-filter-text"></span>
-                <button id="clear-filter-btn" class="filter-badge-close" aria-label="Remove language filter">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                <button id="clear-filter-btn" class="bg-transparent border-none text-[var(--muted)] cursor-pointer text-base leading-none p-0 flex items-center justify-center transition-colors duration-200 hover:text-[var(--accent)]" aria-label="Remove language filter">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
                 </button>
               </div>
             </div>
-            <div id="filter-results-count" class="filter-results-count"></div>
+            <div id="filter-results-count" class="text-[0.8rem] text-[var(--muted)]"></div>
           </div>
         </div>
 
-        <div class="projects-grid" id="repos-container"></div>
+        <div class="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] max-[480px]:grid-cols-1 gap-6 mt-6" id="repos-container"></div>
       </section>
     </div>
 
-    <footer>
-      <div class="footer-copy">
+    <footer class="border-t border-[var(--border)] py-10 mt-20 text-[0.85rem] text-[var(--muted)] flex justify-between items-center flex-wrap gap-5">
+      <div class="flex items-center gap-2 flex-wrap">
         <span>© 2026 Akshdeep Singh</span>
-        <span class="footer-bullet">•</span>
-        <span class="cmd-tip">Press <kbd>⌘K</kbd> or <kbd>/</kbd> to search</span>
+        <span class="opacity-40">•</span>
+        <span class="text-[0.8rem] text-[var(--muted)] inline-flex items-center gap-[0.35rem]">Press <kbd id="cmd-kbd-hint" class="bg-[var(--border)] border border-[var(--border)] rounded-[3px] py-[0.1rem] px-[0.35rem] font-sans text-[0.7rem] text-[var(--fg)] shadow-[0_1px_1px_rgba(0,0,0,0.05)]">⌘K</kbd> or <kbd class="bg-[var(--border)] border border-[var(--border)] rounded-[3px] py-[0.1rem] px-[0.35rem] font-sans text-[0.7rem] text-[var(--fg)] shadow-[0_1px_1px_rgba(0,0,0,0.05)]">/</kbd> to search</span>
       </div>
-      <button id="back-to-top-btn" class="back-to-top-btn" aria-label="Back to top">
+      <button id="back-to-top-btn" class="bg-transparent border border-[var(--border)] rounded-full py-[0.35rem] px-[0.85rem] text-[var(--muted)] font-sans text-[0.8rem] cursor-pointer inline-flex items-center gap-[0.4rem] transition-all duration-200 hover:text-[var(--fg)] hover:border-[var(--fg)] hover:bg-[var(--border)] hover:-translate-y-0.5" aria-label="Back to top">
         <span>Back to Top</span>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="12" y1="19" x2="12" y2="5"></line>
-          <polyline points="5 12 12 5 19 12"></polyline>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m5 12 7-7 7 7"></path>
+          <path d="M12 19V5"></path>
         </svg>
       </button>
     </footer>
   </div>
-  <div id="toast" class="toast"></div>
+  <div id="toast" class="toast fixed bottom-8 left-1/2 -translate-x-1/2 translate-y-5 bg-[var(--fg)] text-[var(--bg)] py-[0.6rem] px-5 text-[0.8rem] rounded shadow-[0_10px_25px_rgba(0,0,0,0.1)] z-[1100] opacity-0 transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] pointer-events-none font-sans"></div>
   <script>
     let reposLoaded = false;
     const username = 'akshdeepsingh7';
@@ -1323,8 +473,8 @@
       const root = document.documentElement;
       const themeToggleBtn = document.getElementById('theme-toggle-btn');
       
-      const sunIcon = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
-      const moonIcon = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+      const sunIcon = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>`;
+      const moonIcon = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>`;
 
       if (theme === 'dark') {
         root.classList.remove('light-theme');
@@ -1358,13 +508,13 @@
       const widgetContainer = document.getElementById('lang-widget-container');
       if (widgetContainer) {
         widgetContainer.innerHTML = `
-          <div class="lang-widget">
-            <div class="skeleton-line skeleton-lang-title"></div>
-            <div class="skeleton-lang-bar"></div>
-            <div class="skeleton-lang-legends">
-              <div class="skeleton-lang-legend"></div>
-              <div class="skeleton-lang-legend"></div>
-              <div class="skeleton-lang-legend"></div>
+          <div class="lang-widget border border-[var(--border)] rounded-md p-6 mb-8 bg-transparent">
+            <div class="bg-[var(--border)] rounded-[2px] animate-[skeleton-pulse_1.5s_infinite_ease-in-out] w-40 h-3 mb-4"></div>
+            <div class="h-2 rounded bg-[var(--border)] animate-[skeleton-pulse_1.5s_infinite_ease-in-out] mb-5"></div>
+            <div class="flex flex-wrap gap-4">
+              <div class="h-4 w-20 rounded bg-[var(--border)] animate-[skeleton-pulse_1.5s_infinite_ease-in-out]"></div>
+              <div class="h-4 w-24 rounded bg-[var(--border)] animate-[skeleton-pulse_1.5s_infinite_ease-in-out]"></div>
+              <div class="h-4 w-16 rounded bg-[var(--border)] animate-[skeleton-pulse_1.5s_infinite_ease-in-out]"></div>
             </div>
           </div>
         `;
@@ -1373,15 +523,15 @@
       const reposContainer = document.getElementById('repos-container');
       if (reposContainer) {
         reposContainer.innerHTML = Array(6).fill(0).map(() => `
-          <div class="skeleton-card">
+          <div class="bg-transparent border border-[var(--border)] rounded p-6 min-h-[180px] h-full flex flex-col justify-between">
             <div>
-              <div class="skeleton-line skeleton-title"></div>
-              <div class="skeleton-line skeleton-desc-1"></div>
-              <div class="skeleton-line skeleton-desc-2"></div>
+              <div class="bg-[var(--border)] rounded-[2px] animate-[skeleton-pulse_1.5s_infinite_ease-in-out] w-3/5 h-6 mb-3"></div>
+              <div class="bg-[var(--border)] rounded-[2px] animate-[skeleton-pulse_1.5s_infinite_ease-in-out] w-[90%] h-3.5 mb-2"></div>
+              <div class="bg-[var(--border)] rounded-[2px] animate-[skeleton-pulse_1.5s_infinite_ease-in-out] w-3/4 h-3.5 mb-6"></div>
             </div>
-            <div class="project-meta">
-              <div class="skeleton-line skeleton-footer" style="width: 80px; height: 12px; margin: 0;"></div>
-              <div class="skeleton-line skeleton-footer" style="width: 40px; height: 12px; margin: 0;"></div>
+            <div class="flex justify-between items-center text-xs text-[var(--muted)] border-t border-[var(--border)] pt-3 mt-auto">
+              <div class="bg-[var(--border)] rounded-[2px] animate-[skeleton-pulse_1.5s_infinite_ease-in-out] w-20 h-3 m-0"></div>
+              <div class="bg-[var(--border)] rounded-[2px] animate-[skeleton-pulse_1.5s_infinite_ease-in-out] w-10 h-3 m-0"></div>
             </div>
           </div>
         `).join('');
@@ -1414,9 +564,9 @@
           if (widgetContainer) widgetContainer.innerHTML = '';
           if (reposContainer) {
             reposContainer.innerHTML = `
-              <div class="projects-message" style="grid-column: 1 / -1;">
-                <p>No original public repositories found.</p>
-                <a href="https://github.com/${username}" target="_blank" rel="noopener" class="retry-btn-secondary">Visit GitHub Profile</a>
+              <div class="col-span-full text-center py-12 px-6 border border-dashed border-[var(--border)] rounded text-[var(--muted)]">
+                <p class="mb-4 text-[0.95rem]">No original public repositories found.</p>
+                <a href="https://github.com/${username}" target="_blank" rel="noopener" class="bg-transparent border border-[var(--border)] text-[var(--fg)] no-underline inline-block py-2 px-4 text-[0.8rem] rounded-[2px] cursor-pointer font-sans tracking-[0.05em] transition-colors duration-200 hover:bg-[var(--border)]">Visit GitHub Profile</a>
               </div>
             `;
           }
@@ -1454,28 +604,28 @@
           const barSegmentsHtml = sortedLangs.map(([lang, count]) => {
             const pct = ((count / totalWithLang) * 100).toFixed(1);
             const color = langColors[lang] || 'var(--muted)';
-            return `<div class="lang-segment" data-lang="${lang}" style="width: ${pct}%; background: ${color};" title="${lang}: ${pct}%"></div>`;
+            return `<div class="lang-segment h-full cursor-pointer transition-opacity duration-200 hover:opacity-85" data-lang="${lang}" style="width: ${pct}%; background: ${color};" title="${lang}: ${pct}%"></div>`;
           }).join('');
           
           const legendsHtml = sortedLangs.map(([lang, count]) => {
             const pct = ((count / totalWithLang) * 100).toFixed(0);
             const color = langColors[lang] || 'var(--muted)';
             return `
-              <li class="lang-legend-item" data-lang="${lang}">
-                <span class="lang-legend-dot" style="background: ${color}"></span>
+              <li class="lang-legend-item flex items-center gap-[0.4rem] text-[0.8rem] text-[var(--fg)] cursor-pointer py-[0.2rem] px-2 rounded border border-transparent transition-[opacity,background-color,border-color] duration-200 hover:bg-[var(--border)]" data-lang="${lang}">
+                <span class="w-2 h-2 rounded-full" style="background: ${color}"></span>
                 <span>${lang}</span>
-                <span class="lang-legend-pct">${pct}%</span>
+                <span class="text-[var(--muted)] font-light">${pct}%</span>
               </li>
             `;
           }).join('');
           
           widgetContainer.innerHTML = `
-            <div class="lang-widget">
-              <div class="lang-widget-title">Languages Distribution</div>
-              <div class="lang-bar">
+            <div class="lang-widget border border-[var(--border)] rounded-md p-6 mb-8 bg-transparent">
+              <div class="text-xs uppercase tracking-[0.12em] text-[var(--muted)] mb-4 font-medium">Languages Distribution</div>
+              <div class="h-2 flex rounded overflow-hidden bg-[var(--border)] mb-5">
                 ${barSegmentsHtml}
               </div>
-              <ul class="lang-legends">
+              <ul class="flex flex-wrap gap-x-6 gap-y-3 list-none p-0 m-0">
                 ${legendsHtml}
               </ul>
             </div>
@@ -1522,14 +672,26 @@
 
         if (reposContainer) {
           reposContainer.innerHTML = `
-            <div class="projects-message" style="grid-column: 1 / -1;">
-              <p>Unable to load GitHub repositories at the moment.</p>
-              <button onclick="reposLoaded = false; loadRepositories();" class="retry-btn" style="margin-right: 10px;">Retry</button>
-              <a href="https://github.com/${username}" target="_blank" rel="noopener" class="retry-btn-secondary">Visit GitHub</a>
+            <div class="col-span-full text-center py-12 px-6 border border-dashed border-[var(--border)] rounded text-[var(--muted)]">
+              <p class="mb-4 text-[0.95rem]">Unable to load GitHub repositories at the moment.</p>
+              <button onclick="reposLoaded = false; loadRepositories();" class="bg-[var(--fg)] text-[var(--bg)] border-none py-2 px-4 text-[0.8rem] rounded-[2px] cursor-pointer font-sans tracking-[0.05em] transition-opacity duration-200 hover:opacity-90 mr-2.5">Retry</button>
+              <a href="https://github.com/${username}" target="_blank" rel="noopener" class="bg-transparent border border-[var(--border)] text-[var(--fg)] no-underline inline-block py-2 px-4 text-[0.8rem] rounded-[2px] cursor-pointer font-sans tracking-[0.05em] transition-colors duration-200 hover:bg-[var(--border)]">Visit GitHub</a>
             </div>
           `;
         }
       }
+    }
+
+    function formatRelativeTime(dateStr) {
+      if (!dateStr) return '';
+      const diffMs = Date.now() - new Date(dateStr).getTime();
+      const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+      if (days < 1) return 'Today';
+      if (days < 30) return `${days}d ago`;
+      const months = Math.floor(days / 30);
+      if (months < 12) return `${months}mo ago`;
+      const years = Math.floor(months / 12);
+      return `${years}y ago`;
     }
 
     function filterAndRenderProjects() {
@@ -1542,7 +704,8 @@
         const q = searchQuery.toLowerCase().trim();
         const repoName = (repo.name || '').toLowerCase();
         const repoDesc = (repo.description || '').toLowerCase();
-        const matchesSearch = !q || repoName.includes(q) || repoDesc.includes(q);
+        const repoTopics = (repo.topics || []).join(' ').toLowerCase();
+        const matchesSearch = !q || repoName.includes(q) || repoDesc.includes(q) || repoTopics.includes(q);
         
         return matchesLang && matchesSearch;
       });
@@ -1580,9 +743,9 @@
 
       if (filtered.length === 0) {
         reposContainer.innerHTML = `
-          <div class="projects-message" style="grid-column: 1 / -1; padding: 4rem 1rem;">
-            <p>No projects match your current filter criteria.</p>
-            <button id="reset-filters-btn" class="retry-btn">Reset All Filters</button>
+          <div class="col-span-full text-center py-16 px-4 border border-dashed border-[var(--border)] rounded text-[var(--muted)]">
+            <p class="mb-4 text-[0.95rem]">No projects match your current filter criteria.</p>
+            <button id="reset-filters-btn" class="bg-[var(--fg)] text-[var(--bg)] border-none py-2 px-4 text-[0.8rem] rounded-[2px] cursor-pointer font-sans tracking-[0.05em] transition-opacity duration-200 hover:opacity-90">Reset All Filters</button>
           </div>
         `;
         const resetBtn = document.getElementById('reset-filters-btn');
@@ -1596,40 +759,42 @@
         const desc = repo.description || 'No description provided.';
         const stars = repo.stargazers_count || 0;
         const forks = repo.forks_count || 0;
+        const updated = formatRelativeTime(repo.updated_at);
         const topics = (repo.topics || []).slice(0, 3);
 
         const topicsHtml = topics.length > 0 ? `
-          <div class="project-topics">
-            ${topics.map(t => `<span class="topic-badge">#${t}</span>`).join('')}
+          <div class="flex flex-wrap gap-[0.35rem] mt-[0.4rem] mb-5">
+            ${topics.map(t => `<span class="text-[0.7rem] bg-[var(--border)] text-[var(--muted)] py-[0.1rem] px-[0.45rem] rounded-[10px] font-light transition-colors duration-200 group-hover:text-[var(--fg)]">#${t}</span>`).join('')}
           </div>
         ` : '';
 
         return `
-          <a href="${repo.html_url}" target="_blank" rel="noopener" class="project-card">
+          <a href="${repo.html_url}" target="_blank" rel="noopener" class="project-card group bg-transparent border border-[var(--border)] rounded p-6 flex flex-col justify-between transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] no-underline text-inherit h-full opacity-0 hover:-translate-y-1 hover:border-[var(--accent)] hover:shadow-[0_10px_20px_rgba(0,0,0,0.02)] dark:hover:shadow-[0_10px_20px_rgba(0,0,0,0.2)]">
             <div>
-              <div class="project-title">
-                <span>${repo.name}</span>
-                <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
+              <div class="font-serif text-[1.6rem] font-normal leading-[1.2] mb-3 text-[var(--fg)] flex justify-between items-baseline gap-2">
+                <span class="truncate">${repo.name}</span>
+                <span class="font-sans text-[0.9rem] text-[var(--muted)] shrink-0 transition-[transform,color] duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent)]"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg></span>
               </div>
-              <p class="project-desc">${desc}</p>
+              <p class="text-[0.9rem] text-[var(--muted)] mb-3 grow line-clamp-3 leading-[1.5]">${desc}</p>
               ${topicsHtml}
             </div>
-            <div class="project-meta">
-              <span class="project-lang">
-                <span class="project-lang-dot" style="background: ${langColor}"></span>
+            <div class="flex justify-between items-center text-xs text-[var(--muted)] border-t border-[var(--border)] pt-3 mt-auto">
+              <span class="flex items-center gap-[0.35rem]">
+                <span class="w-2 h-2 rounded-full bg-[var(--muted)]" style="background: ${langColor}"></span>
                 <span>${lang}</span>
+                ${updated ? `<span class="opacity-40">•</span><span class="opacity-75">${updated}</span>` : ''}
               </span>
-              <div class="project-stats-meta">
+              <div class="flex items-center gap-3">
                 ${forks > 0 ? `
-                  <span class="project-stars" title="Forks">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <line x1="6" y1="3" x2="6" y2="15"></line><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M18 9a9 9 0 0 1-9 9"></path>
+                  <span class="flex items-center gap-1" title="Forks">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="6" r="3"></circle><path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"></path><path d="M12 12v3"></path>
                     </svg>
                     <span>${forks}</span>
                   </span>
                 ` : ''}
                 ${stars > 0 ? `
-                  <span class="project-stars" title="Stars">
+                  <span class="flex items-center gap-1" title="Stars">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.787 1.4 8.168-7.334-3.856-7.334 3.856 1.4-8.168-5.934-5.787 8.2-1.192z"/>
                     </svg>
@@ -1660,14 +825,17 @@
       filterAndRenderProjects();
     }
 
+    const enterShortcutIcon = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 10 4 15 9 20"></polyline><path d="M20 4v7a4 4 0 0 1-4 4H4"></path></svg>`;
+    const extShortcutIcon = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>`;
+
     const commands = [
       {
         id: 'nav-stack',
         title: 'Go to Tech Stack',
         subtitle: 'Switch to programming skills & stacks',
         category: 'Navigation',
-        shortcut: '↵',
-        icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>`,
+        shortcut: enterShortcutIcon,
+        icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg>`,
         action: () => { switchTab('stack', true); closeCmdPalette(); }
       },
       {
@@ -1675,8 +843,8 @@
         title: 'Go to GitHub Projects',
         subtitle: 'Switch to live repositories list',
         category: 'Navigation',
-        shortcut: '↵',
-        icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>`,
+        shortcut: enterShortcutIcon,
+        icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg>`,
         action: () => { switchTab('projects', true); closeCmdPalette(); }
       },
       {
@@ -1684,8 +852,8 @@
         title: 'Jump to Languages Stack',
         subtitle: 'View programming languages',
         category: 'Navigation',
-        shortcut: '↵',
-        icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>`,
+        shortcut: enterShortcutIcon,
+        icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg>`,
         action: () => { switchTab('stack', true); scrollToHeader('Languages & Scripting'); closeCmdPalette(); }
       },
       {
@@ -1693,8 +861,8 @@
         title: 'Jump to Frontend Stack',
         subtitle: 'View frontend & design tools',
         category: 'Navigation',
-        shortcut: '↵',
-        icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>`,
+        shortcut: enterShortcutIcon,
+        icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M9 21V9"></path></svg>`,
         action: () => { switchTab('stack', true); scrollToHeader('Frontend & Design'); closeCmdPalette(); }
       },
       {
@@ -1702,8 +870,8 @@
         title: 'Jump to Backend Stack',
         subtitle: 'View databases & backend details',
         category: 'Navigation',
-        shortcut: '↵',
-        icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path></svg>`,
+        shortcut: enterShortcutIcon,
+        icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5V19A9 3 0 0 0 21 19V5"></path><path d="M3 12A9 3 0 0 0 21 12"></path></svg>`,
         action: () => { switchTab('stack', true); scrollToHeader('Backend & Databases'); closeCmdPalette(); }
       },
       {
@@ -1711,8 +879,8 @@
         title: 'Jump to Cloud & DevOps Stack',
         subtitle: 'View cloud infrastructure & CI/CD tools',
         category: 'Navigation',
-        shortcut: '↵',
-        icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg>`,
+        shortcut: enterShortcutIcon,
+        icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg>`,
         action: () => { switchTab('stack', true); scrollToHeader('Cloud & DevOps'); closeCmdPalette(); }
       },
       {
@@ -1720,8 +888,8 @@
         title: 'Jump to Data Science & Automation Stack',
         subtitle: 'View data libraries & automation packages',
         category: 'Navigation',
-        shortcut: '↵',
-        icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>`,
+        shortcut: enterShortcutIcon,
+        icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>`,
         action: () => { switchTab('stack', true); scrollToHeader('Data Science & Automation'); closeCmdPalette(); }
       },
       {
@@ -1729,8 +897,8 @@
         title: 'Toggle Light / Dark Mode',
         subtitle: 'Switch color theme overrides',
         category: 'Actions',
-        shortcut: '↵',
-        icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`,
+        shortcut: enterShortcutIcon,
+        icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>`,
         action: () => toggleTheme()
       },
       {
@@ -1738,8 +906,8 @@
         title: 'Use System Theme Preference',
         subtitle: 'Sync theme dynamically with your operating system',
         category: 'Actions',
-        shortcut: '↵',
-        icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>`,
+        shortcut: enterShortcutIcon,
+        icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"></rect><line x1="8" x2="16" y1="21" y2="21"></line><line x1="12" x2="12" y1="17" y2="21"></line></svg>`,
         action: () => resetThemeToSystem()
       },
       {
@@ -1747,8 +915,8 @@
         title: 'Share Portfolio URL',
         subtitle: 'Copy portfolio link address to clipboard',
         category: 'Actions',
-        shortcut: '↵',
-        icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><polyline points="16 6 12 2 8 6"></polyline><line x1="12" y1="2" x2="12" y2="15"></line></svg>`,
+        shortcut: enterShortcutIcon,
+        icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>`,
         action: () => { copyTextToClipboard(window.location.href, 'Portfolio link copied to clipboard!'); }
       },
       {
@@ -1756,8 +924,8 @@
         title: 'Scroll to Top',
         subtitle: 'Go back to header navigation',
         category: 'Actions',
-        shortcut: '↵',
-        icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>`,
+        shortcut: enterShortcutIcon,
+        icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg>`,
         action: () => { window.scrollTo({ top: 0, behavior: 'smooth' }); closeCmdPalette(); }
       },
       {
@@ -1765,7 +933,7 @@
         title: 'Open GitHub Profile',
         subtitle: 'github.com/akshdeepsingh7',
         category: 'External Links',
-        shortcut: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>`,
+        shortcut: extShortcutIcon,
         icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>`,
         action: () => { window.open('https://github.com/akshdeepsingh7', '_blank'); closeCmdPalette(); }
       },
@@ -1774,7 +942,7 @@
         title: 'Open LinkedIn Profile',
         subtitle: 'linkedin.com/in/akshdeep--singh',
         category: 'External Links',
-        shortcut: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>`,
+        shortcut: extShortcutIcon,
         icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>`,
         action: () => { window.open('https://linkedin.com/in/akshdeep--singh', '_blank'); closeCmdPalette(); }
       },
@@ -1783,7 +951,7 @@
         title: 'Open X / Twitter Profile',
         subtitle: 'x.com/Akshdeep_Singh7',
         category: 'External Links',
-        shortcut: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>`,
+        shortcut: extShortcutIcon,
         icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`,
         action: () => { window.open('https://x.com/Akshdeep_Singh7', '_blank'); closeCmdPalette(); }
       }
@@ -1837,8 +1005,8 @@
 
       if (filteredCommands.length === 0) {
         cmdList.innerHTML = `
-          <div class="projects-message" style="border:none; padding: 2rem 1rem;">
-            <p>No commands matched your search.</p>
+          <div class="text-center py-8 px-4 text-[var(--muted)]">
+            <p class="text-[0.95rem]">No commands matched your search.</p>
           </div>
         `;
         return;
@@ -1854,19 +1022,19 @@
 
       let html = '';
       for (const cat in groups) {
-        html += `<div class="cmd-group-title">${cat}</div>`;
+        html += `<div class="text-[0.65rem] uppercase tracking-[0.12em] text-[var(--muted)] pt-[0.6rem] px-3 pb-[0.3rem] font-medium">${cat}</div>`;
         groups[cat].forEach(({ cmd, globalIdx }) => {
           const isActive = globalIdx === activeCmdIndex;
           html += `
-            <div class="cmd-item ${isActive ? 'active' : ''}" data-index="${globalIdx}">
-              <div class="cmd-item-content">
-                <span class="cmd-item-icon">${cmd.icon}</span>
+            <div class="cmd-item flex items-center justify-between py-[0.6rem] px-3 rounded cursor-pointer text-[0.85rem] text-[var(--fg)] transition-[background] duration-100 ${isActive ? 'active' : ''}" data-index="${globalIdx}">
+              <div class="flex items-center gap-3">
+                <span class="cmd-item-icon text-[var(--muted)] flex items-center justify-center w-5 h-5">${cmd.icon}</span>
                 <div>
-                  <div class="cmd-item-title">${cmd.title}</div>
-                  <div class="cmd-item-subtitle">${cmd.subtitle}</div>
+                  <div class="font-normal">${cmd.title}</div>
+                  <div class="text-xs text-[var(--muted)] mt-[0.1rem]">${cmd.subtitle}</div>
                 </div>
               </div>
-              <span class="cmd-shortcut">${cmd.shortcut}</span>
+              <span class="max-sm:hidden text-[0.65rem] text-[var(--muted)] bg-[var(--border)] py-[0.15rem] px-[0.35rem] rounded-[3px] font-sans">${cmd.shortcut}</span>
             </div>
           `;
         });
@@ -1997,8 +1165,32 @@
       });
 
       const cmdTrigger = document.getElementById('cmd-trigger-btn');
+      const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent);
+      const shortcutLabel = isMac ? '⌘K' : 'Ctrl+K';
+      const cmdKbdHint = document.getElementById('cmd-kbd-hint');
+      if (cmdKbdHint) cmdKbdHint.textContent = shortcutLabel;
+
       if (cmdTrigger) {
+        cmdTrigger.setAttribute('data-tooltip', `Search (${shortcutLabel})`);
+        cmdTrigger.setAttribute('aria-label', `Search (${shortcutLabel})`);
         cmdTrigger.addEventListener('click', openCmdPalette);
+      }
+
+      const shareBtn = document.getElementById('share-btn');
+      if (shareBtn) {
+        shareBtn.addEventListener('click', () => {
+          copyTextToClipboard(window.location.href, 'Portfolio link copied to clipboard!');
+        });
+      }
+
+      const scrollProgress = document.getElementById('scroll-progress');
+      if (scrollProgress) {
+        window.addEventListener('scroll', () => {
+          const scrollTop = window.scrollY;
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const progress = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+          scrollProgress.style.width = `${progress}%`;
+        }, { passive: true });
       }
       
       const backdrop = document.querySelector('.cmd-palette-backdrop');
