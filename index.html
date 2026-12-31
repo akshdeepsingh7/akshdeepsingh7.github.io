@@ -1546,7 +1546,7 @@
       <p class="hero-bio">
         Full-stack engineer, <em>data analyst</em>, and <em>automation</em> builder — shipping web apps, APIs, and data tools.
       </p>
-      <nav class="social-nav" aria-label="Social links">
+      <nav class="social-nav" aria-label="Links">
         <div class="social-links">
           <a href="https://github.com/akshdeepsingh7" target="_blank" rel="noopener noreferrer" class="social-link">
             <span class="social-pill">
@@ -1566,6 +1566,13 @@
             <span class="social-pill">
               <svg class="social-pill-icon" width="14" height="14" aria-hidden="true"><use href="#ui-x"/></svg>
               <span>X / Twitter</span>
+              <svg class="social-pill-arrow" width="12" height="12" aria-hidden="true"><use href="#ui-arrow-ur"/></svg>
+            </span>
+          </a>
+          <a href="https://akshdeepsingh7.github.io/blog/" target="_blank" rel="noopener noreferrer" class="social-link">
+            <span class="social-pill">
+              <svg class="social-pill-icon" width="14" height="14" aria-hidden="true"><use href="#ui-repo"/></svg>
+              <span>Blog</span>
               <svg class="social-pill-arrow" width="12" height="12" aria-hidden="true"><use href="#ui-arrow-ur"/></svg>
             </span>
           </a>
@@ -2451,6 +2458,14 @@
         shortcut: 'ui-arrow-ur',
         icon: 'ui-x',
         action: () => { window.open('https://x.com/Akshdeep_Singh7', '_blank', 'noopener,noreferrer'); closeCmdPalette(); }
+      },
+      {
+        title: 'Open Blog',
+        subtitle: 'akshdeepsingh7.github.io/blog/',
+        category: 'External Links',
+        shortcut: 'ui-arrow-ur',
+        icon: 'ui-repo',
+        action: () => { window.open('https://akshdeepsingh7.github.io/blog/', '_blank', 'noopener,noreferrer'); closeCmdPalette(); }
       }
     ];
 
